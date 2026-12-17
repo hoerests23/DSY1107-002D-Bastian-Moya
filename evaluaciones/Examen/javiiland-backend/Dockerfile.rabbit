@@ -1,0 +1,6 @@
+FROM rabbitmq:3.13-management
+ADD --chmod=644 https://github.com/rabbitmq/rabbitmq-delayed-message-exchange/releases/download/v3.13.0/rabbitmq_delayed_message_exchange-3.13.0.ez /opt/rabbitmq/plugins/
+RUN rabbitmq-plugins enable --offline rabbitmq_delayed_message_exchange
+
+# Clúster de 2 nodos (formación automática); la política de réplica la aplica el servicio rabbitmq-policy
+COPY --chown=rabbitmq:rabbitmq --chmod=644 rabbitmq-cluster.conf /etc/rabbitmq/conf.d/20-cluster.conf
